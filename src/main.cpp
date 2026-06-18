@@ -1,8 +1,10 @@
 #include <SFML/Graphics.hpp>
+#include <iostream>
 #include "core/OccupancyGrid.h"
 #include "robot/Robot.h"
 #include "planning/AStarPlanner.h"
 #include "planning/Waypoint.h"
+#include "perception/SensorArray.h"
 
 int main()
 {
@@ -20,8 +22,9 @@ int main()
     window.setFramerateLimit(60);
 
     OccupancyGrid grid(COLS, ROWS, CELL_SIZE);
-    Robot robot(WINDOW_W / 2.f, WINDOW_H / 2.f);
-    AStarPlanner planner;
+    Robot         robot(WINDOW_W / 2.f, WINDOW_H / 2.f);
+    AStarPlanner  planner;
+    SensorArray   sensors(16, 150.f, 3.f);
 
     std::vector<Waypoint> currentPath;
     Waypoint goal{-1, -1};
@@ -53,14 +56,12 @@ int main()
 
                 if (mouseButton->button == sf::Mouse::Button::Left)
                 {
-                    // Only allow obstacle placement if robot is not moving
                     if (robot.hasReachedGoal() || !hasGoal)
                         grid.toggleCell(cell.x, cell.y);
                 }
 
                 if (mouseButton->button == sf::Mouse::Button::Right)
                 {
-                    // Only allow new goal if robot has reached previous goal
                     if (robot.hasReachedGoal() || !hasGoal)
                     {
                         goal = {cell.x, cell.y};
@@ -77,6 +78,7 @@ int main()
 
         // --- UPDATE ---
         robot.update(dt);
+        sensors.update(grid, robot.getPosition(), robot.getHeading());
 
         // --- RENDER ---
         window.clear(sf::Color(30, 30, 30));
@@ -96,6 +98,9 @@ int main()
                 window.draw(cellShape);
             }
         }
+
+        // Draw sensors
+        sensors.draw(window);
 
         // Draw path
         for (const auto& wp : currentPath)
