@@ -17,6 +17,7 @@ Robot::Robot(float startX, float startY, float radius)
     , m_speed(80.f)
     , m_currentWaypoint(0)
     , m_reachedGoal(false)
+    , m_headingPID(2.5f, 0.0f, 0.3f)
 {
     m_shape.setRadius(m_radius);
     m_shape.setOrigin(sf::Vector2f(m_radius, m_radius));
@@ -32,8 +33,9 @@ Robot::Robot(float startX, float startY, float radius)
 void Robot::setPath(const std::vector<Waypoint>& path, float cellSize)
 {
     m_waypoints.clear();
-    m_reachedGoal = false;
+    m_reachedGoal     = false;
     m_currentWaypoint = 0;
+    m_headingPID.reset();
 
     for (const auto& wp : path)
     {
@@ -42,17 +44,21 @@ void Robot::setPath(const std::vector<Waypoint>& path, float cellSize)
         m_waypoints.push_back(sf::Vector2f(px, py));
     }
 
-    // Skip the first waypoint — it's the robot's current cell
+    // Skip first waypoint — robot is already there
     if (!m_waypoints.empty())
         m_currentWaypoint = 1;
 }
 
 void Robot::update(float dt)
 {
+    // Once goal is reached stop completely
+    if (m_reachedGoal) return;
     if (m_waypoints.empty()) return;
+
     if (m_currentWaypoint >= static_cast<int>(m_waypoints.size()))
     {
         m_reachedGoal = true;
+        m_headingPID.reset();
         return;
     }
 
@@ -60,37 +66,39 @@ void Robot::update(float dt)
     sf::Vector2f diff   = target - m_position;
     float dist = std::sqrt(diff.x * diff.x + diff.y * diff.y);
 
-    // If close enough to waypoint, advance to next
-    if (dist < 20.f * 0.6f)
+    // Tighter threshold — must get close to each waypoint
+    if (dist < 14.f)
     {
         m_currentWaypoint++;
         return;
     }
 
-    // Angle to target
-    float targetAngle = std::atan2(diff.y, diff.x);
-    float angleDiff   = normaliseAngle(targetAngle - m_heading);
-
-    // Cap turn rate
-    float maxTurn = 4.f * dt;
-    if (angleDiff >  maxTurn) angleDiff =  maxTurn;
-    if (angleDiff < -maxTurn) angleDiff = -maxTurn;
-
-    m_heading += angleDiff;
-    m_heading  = normaliseAngle(m_heading);
-
-    // Only move forward if roughly facing the target
-    if (std::abs(angleDiff) < PI / 4.f)
-    {
-        m_position.x += std::cos(m_heading) * m_speed * dt;
-        m_position.y += std::sin(m_heading) * m_speed * dt;
-    }
+    steerToward(target, dt);
 }
 
 void Robot::steerToward(sf::Vector2f target, float dt)
 {
-    (void)target;
-    (void)dt;
+    sf::Vector2f diff = target - m_position;
+    float targetAngle = std::atan2(diff.y, diff.x);
+
+    float error      = normaliseAngle(targetAngle - m_heading);
+    float correction = m_headingPID.update(error, dt);
+
+    // Cap turn rate
+    float maxTurn = 3.f * dt;
+    if (correction >  maxTurn) correction =  maxTurn;
+    if (correction < -maxTurn) correction = -maxTurn;
+
+    m_heading += correction;
+    m_heading  = normaliseAngle(m_heading);
+
+    // Slow down when not facing target to prevent wall cutting
+    float angleDiff = std::abs(normaliseAngle(targetAngle - m_heading));
+    float speedScale = 1.f - (angleDiff / PI);
+    if (speedScale < 0.f) speedScale = 0.f;
+
+    m_position.x += std::cos(m_heading) * m_speed * speedScale * dt;
+    m_position.y += std::sin(m_heading) * m_speed * speedScale * dt;
 }
 
 void Robot::draw(sf::RenderWindow& window) const
@@ -108,4 +116,9 @@ void Robot::draw(sf::RenderWindow& window) const
 void Robot::setPosition(float x, float y)
 {
     m_position = sf::Vector2f(x, y);
+}
+
+void Robot::setPIDGains(float Kp, float Ki, float Kd)
+{
+    m_headingPID.setGains(Kp, Ki, Kd);
 }

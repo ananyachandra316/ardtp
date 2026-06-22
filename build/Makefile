@@ -153,6 +153,30 @@ src/OccupanyGrid.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ardtp.dir/build.make CMakeFiles/ardtp.dir/src/OccupanyGrid.cpp.s
 .PHONY : src/OccupanyGrid.cpp.s
 
+src/control/PIDController.o: src/control/PIDController.cpp.o
+.PHONY : src/control/PIDController.o
+
+# target to build an object file
+src/control/PIDController.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ardtp.dir/build.make CMakeFiles/ardtp.dir/src/control/PIDController.cpp.o
+.PHONY : src/control/PIDController.cpp.o
+
+src/control/PIDController.i: src/control/PIDController.cpp.i
+.PHONY : src/control/PIDController.i
+
+# target to preprocess a source file
+src/control/PIDController.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ardtp.dir/build.make CMakeFiles/ardtp.dir/src/control/PIDController.cpp.i
+.PHONY : src/control/PIDController.cpp.i
+
+src/control/PIDController.s: src/control/PIDController.cpp.s
+.PHONY : src/control/PIDController.s
+
+# target to generate assembly for a file
+src/control/PIDController.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ardtp.dir/build.make CMakeFiles/ardtp.dir/src/control/PIDController.cpp.s
+.PHONY : src/control/PIDController.cpp.s
+
 src/main.o: src/main.cpp.o
 .PHONY : src/main.o
 
@@ -176,6 +200,54 @@ src/main.s: src/main.cpp.s
 src/main.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ardtp.dir/build.make CMakeFiles/ardtp.dir/src/main.cpp.s
 .PHONY : src/main.cpp.s
+
+src/perception/RayCaster.o: src/perception/RayCaster.cpp.o
+.PHONY : src/perception/RayCaster.o
+
+# target to build an object file
+src/perception/RayCaster.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ardtp.dir/build.make CMakeFiles/ardtp.dir/src/perception/RayCaster.cpp.o
+.PHONY : src/perception/RayCaster.cpp.o
+
+src/perception/RayCaster.i: src/perception/RayCaster.cpp.i
+.PHONY : src/perception/RayCaster.i
+
+# target to preprocess a source file
+src/perception/RayCaster.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ardtp.dir/build.make CMakeFiles/ardtp.dir/src/perception/RayCaster.cpp.i
+.PHONY : src/perception/RayCaster.cpp.i
+
+src/perception/RayCaster.s: src/perception/RayCaster.cpp.s
+.PHONY : src/perception/RayCaster.s
+
+# target to generate assembly for a file
+src/perception/RayCaster.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ardtp.dir/build.make CMakeFiles/ardtp.dir/src/perception/RayCaster.cpp.s
+.PHONY : src/perception/RayCaster.cpp.s
+
+src/perception/SensorArray.o: src/perception/SensorArray.cpp.o
+.PHONY : src/perception/SensorArray.o
+
+# target to build an object file
+src/perception/SensorArray.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ardtp.dir/build.make CMakeFiles/ardtp.dir/src/perception/SensorArray.cpp.o
+.PHONY : src/perception/SensorArray.cpp.o
+
+src/perception/SensorArray.i: src/perception/SensorArray.cpp.i
+.PHONY : src/perception/SensorArray.i
+
+# target to preprocess a source file
+src/perception/SensorArray.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ardtp.dir/build.make CMakeFiles/ardtp.dir/src/perception/SensorArray.cpp.i
+.PHONY : src/perception/SensorArray.cpp.i
+
+src/perception/SensorArray.s: src/perception/SensorArray.cpp.s
+.PHONY : src/perception/SensorArray.s
+
+# target to generate assembly for a file
+src/perception/SensorArray.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ardtp.dir/build.make CMakeFiles/ardtp.dir/src/perception/SensorArray.cpp.s
+.PHONY : src/perception/SensorArray.cpp.s
 
 src/planning/AStarPlanner.o: src/planning/AStarPlanner.cpp.o
 .PHONY : src/planning/AStarPlanner.o
@@ -225,6 +297,30 @@ src/robot/Robot.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ardtp.dir/build.make CMakeFiles/ardtp.dir/src/robot/Robot.cpp.s
 .PHONY : src/robot/Robot.cpp.s
 
+src/statemachine/RobotBrain.o: src/statemachine/RobotBrain.cpp.o
+.PHONY : src/statemachine/RobotBrain.o
+
+# target to build an object file
+src/statemachine/RobotBrain.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ardtp.dir/build.make CMakeFiles/ardtp.dir/src/statemachine/RobotBrain.cpp.o
+.PHONY : src/statemachine/RobotBrain.cpp.o
+
+src/statemachine/RobotBrain.i: src/statemachine/RobotBrain.cpp.i
+.PHONY : src/statemachine/RobotBrain.i
+
+# target to preprocess a source file
+src/statemachine/RobotBrain.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ardtp.dir/build.make CMakeFiles/ardtp.dir/src/statemachine/RobotBrain.cpp.i
+.PHONY : src/statemachine/RobotBrain.cpp.i
+
+src/statemachine/RobotBrain.s: src/statemachine/RobotBrain.cpp.s
+.PHONY : src/statemachine/RobotBrain.s
+
+# target to generate assembly for a file
+src/statemachine/RobotBrain.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ardtp.dir/build.make CMakeFiles/ardtp.dir/src/statemachine/RobotBrain.cpp.s
+.PHONY : src/statemachine/RobotBrain.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -237,15 +333,27 @@ help:
 	@echo "... src/OccupanyGrid.o"
 	@echo "... src/OccupanyGrid.i"
 	@echo "... src/OccupanyGrid.s"
+	@echo "... src/control/PIDController.o"
+	@echo "... src/control/PIDController.i"
+	@echo "... src/control/PIDController.s"
 	@echo "... src/main.o"
 	@echo "... src/main.i"
 	@echo "... src/main.s"
+	@echo "... src/perception/RayCaster.o"
+	@echo "... src/perception/RayCaster.i"
+	@echo "... src/perception/RayCaster.s"
+	@echo "... src/perception/SensorArray.o"
+	@echo "... src/perception/SensorArray.i"
+	@echo "... src/perception/SensorArray.s"
 	@echo "... src/planning/AStarPlanner.o"
 	@echo "... src/planning/AStarPlanner.i"
 	@echo "... src/planning/AStarPlanner.s"
 	@echo "... src/robot/Robot.o"
 	@echo "... src/robot/Robot.i"
 	@echo "... src/robot/Robot.s"
+	@echo "... src/statemachine/RobotBrain.o"
+	@echo "... src/statemachine/RobotBrain.i"
+	@echo "... src/statemachine/RobotBrain.s"
 .PHONY : help
 
 

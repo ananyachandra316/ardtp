@@ -93,31 +93,38 @@ std::vector<Waypoint> AStarPlanner::findPath(
             std::reverse(path.begin(), path.end());
             return path;
         }
-
-        // Explore neighbours
-        for (int i = 0; i < 8; ++i)
-        {
-            int nc = current.col + dc[i];
-            int nr = current.row + dr[i];
-
-            if (!grid.isTraversable(nc, nr)) continue;
-
-            int neighbourKey = encodeCell(nc, nr, COLS);
-            if (closedSet[neighbourKey]) continue;
-
-            float tentativeG = gScore[currentKey] + moveCost[i];
-
-            if (gScore.find(neighbourKey) == gScore.end() ||
-                tentativeG < gScore[neighbourKey])
-            {
-                gScore[neighbourKey] = tentativeG;
-                float h = heuristic(nc, nr, goal.col, goal.row);
-                float f = tentativeG + h;
-                openSet.push({nc, nr, f, tentativeG, h});
-                cameFrom[neighbourKey] = currentKey;
-            }
-        }
     }
 
-    return {}; // No path found
+        // Explore neighbours
+for (int i = 0; i < 8; ++i)
+{
+    int nc = current.col + dc[i];
+    int nr = current.row + dr[i];
+
+    if (!grid.isTraversable(nc, nr)) continue;
+
+    // Block diagonal moves through tight corners
+    // If moving diagonally, both cardinal neighbours must be free
+    bool isDiagonal = (dc[i] != 0 && dr[i] != 0);
+    if (isDiagonal)
+    {
+        if (!grid.isTraversable(current.col + dc[i], current.row) ||
+            !grid.isTraversable(current.col, current.row + dr[i]))
+            continue;
+    }
+
+    int neighbourKey = encodeCell(nc, nr, COLS);
+    if (closedSet[neighbourKey]) continue;
+
+    float tentativeG = gScore[currentKey] + moveCost[i];
+
+    if (gScore.find(neighbourKey) == gScore.end() ||
+        tentativeG < gScore[neighbourKey])
+    {
+        gScore[neighbourKey] = tentativeG;
+        float h = heuristic(nc, nr, goal.col, goal.row);
+        float f = tentativeG + h;
+        openSet.push({nc, nr, f, tentativeG, h});
+        cameFrom[neighbourKey] = currentKey;
+    }
 }

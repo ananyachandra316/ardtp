@@ -1,10 +1,12 @@
 #include <SFML/Graphics.hpp>
+#include <SFML/Graphics/Font.hpp>
 #include <iostream>
 #include "core/OccupancyGrid.h"
 #include "robot/Robot.h"
 #include "planning/AStarPlanner.h"
 #include "planning/Waypoint.h"
 #include "perception/SensorArray.h"
+#include "statemachine/RobotBrain.h"
 
 int main()
 {
@@ -23,10 +25,9 @@ int main()
 
     OccupancyGrid grid(COLS, ROWS, CELL_SIZE);
     Robot         robot(WINDOW_W / 2.f, WINDOW_H / 2.f);
-    AStarPlanner  planner;
     SensorArray   sensors(16, 150.f, 3.f);
+    RobotBrain    brain;
 
-    std::vector<Waypoint> currentPath;
     Waypoint goal{-1, -1};
     bool hasGoal = false;
 
@@ -56,29 +57,23 @@ int main()
 
                 if (mouseButton->button == sf::Mouse::Button::Left)
                 {
-                    if (robot.hasReachedGoal() || !hasGoal)
+                    if (brain.isGoalReached() || !hasGoal)
                         grid.toggleCell(cell.x, cell.y);
                 }
 
                 if (mouseButton->button == sf::Mouse::Button::Right)
                 {
-                    if (robot.hasReachedGoal() || !hasGoal)
-                    {
-                        goal = {cell.x, cell.y};
-                        hasGoal = true;
-
-                        auto robotCell = grid.pixelToCell(
-                            robot.getPosition().x, robot.getPosition().y);
-                        currentPath = planner.findPath(grid, {robotCell.x, robotCell.y}, goal);
-                        robot.setPath(currentPath, CELL_SIZE);
-                    }
+                    goal    = {cell.x, cell.y};
+                    hasGoal = true;
+                    brain.setGoal(goal, robot, grid);
                 }
             }
         }
 
         // --- UPDATE ---
-        robot.update(dt);
         sensors.update(grid, robot.getPosition(), robot.getHeading());
+        brain.update(robot, sensors, grid, dt);
+        robot.update(dt);
 
         // --- RENDER ---
         window.clear(sf::Color(30, 30, 30));
@@ -89,28 +84,16 @@ int main()
             for (int col = 0; col < COLS; ++col)
             {
                 cellShape.setPosition(sf::Vector2f(col * CELL_SIZE, row * CELL_SIZE));
-
                 if (grid.getCell(col, row) == OccupancyGrid::Cell::Occupied)
                     cellShape.setFillColor(sf::Color(200, 80, 80));
                 else
                     cellShape.setFillColor(sf::Color(50, 50, 50));
-
                 window.draw(cellShape);
             }
         }
 
         // Draw sensors
         sensors.draw(window);
-
-        // Draw path
-        for (const auto& wp : currentPath)
-        {
-            sf::CircleShape dot(4.f);
-            dot.setOrigin(sf::Vector2f(4.f, 4.f));
-            dot.setFillColor(sf::Color(100, 220, 100, 180));
-            dot.setPosition(grid.cellToPixel(wp.col, wp.row));
-            window.draw(dot);
-        }
 
         // Draw goal marker
         if (hasGoal)
@@ -125,6 +108,8 @@ int main()
         // Draw robot
         robot.draw(window);
 
+        // Draw state label in top left
+        // (text rendering requires a font — we'll add the debug dashboard properly in Phase 4)
         window.display();
     }
 

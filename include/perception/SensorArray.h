@@ -5,6 +5,7 @@
 #include "perception/SensorReading.h"
 #include <vector>
 #include <SFML/System/Vector2.hpp>
+#include <SFML/Graphics.hpp>
 
 class SensorArray
 {

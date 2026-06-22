@@ -2,6 +2,7 @@
 #include <SFML/Graphics.hpp>
 #include <cmath>
 #include <random>
+#include <array>
 
 static const float PI = 3.14159265f;
 
@@ -46,18 +47,18 @@ void SensorArray::draw(sf::RenderWindow& window) const
         float endX = m_position.x + std::cos(reading.angle) * reading.distance;
         float endY = m_position.y + std::sin(reading.angle) * reading.distance;
 
-        // Ray line — green if free, red if hit wall
         sf::Color rayColor = reading.hitWall
             ? sf::Color(255, 80, 80, 120)
             : sf::Color(80, 255, 80, 60);
 
-        sf::Vertex line[2] = {
-            sf::Vertex(m_position, rayColor),
-            sf::Vertex(sf::Vector2f(endX, endY), rayColor)
-        };
-        window.draw(line, 2, sf::PrimitiveType::Lines);
+        // SFML 3 vertex syntax
+        std::array<sf::Vertex, 2> line;
+        line[0].position = m_position;
+        line[0].color    = rayColor;
+        line[1].position = sf::Vector2f(endX, endY);
+        line[1].color    = rayColor;
+        window.draw(line.data(), 2, sf::PrimitiveType::Lines);
 
-        // Dot at hit point
         if (reading.hitWall)
         {
             sf::CircleShape dot(2.f);
