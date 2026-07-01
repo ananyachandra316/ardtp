@@ -19,8 +19,6 @@ RobotBrain::RobotBrain()
 
 void RobotBrain::transitionTo(RobotState newState)
 {
-    std::cout << "State: " << stateToString(m_state)
-              << " -> " << stateToString(newState) << std::endl;
     m_state = newState;
 }
 

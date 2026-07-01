@@ -1,9 +1,9 @@
 run_number,success,collision_count,path_length,straight_line_distance,path_efficiency,time_to_target
-1,1,10,340.154,226.716,0.666508,5.00074
+1,1,5,208.246,183.848,0.882839,3.00537
 
 SUMMARY
 total_runs,1
 success_rate,1
-avg_efficiency,0.666508
-avg_time,5.00074
-avg_collisions,10
+avg_efficiency,0.882839
+avg_time,3.00537
+avg_collisions,5
