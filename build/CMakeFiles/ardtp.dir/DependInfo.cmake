@@ -17,6 +17,8 @@ set(CMAKE_DEPENDS_DEPENDENCY_FILES
   "/Users/ananyachandra/ardtp/src/planning/AStarPlanner.cpp" "CMakeFiles/ardtp.dir/src/planning/AStarPlanner.cpp.o" "gcc" "CMakeFiles/ardtp.dir/src/planning/AStarPlanner.cpp.o.d"
   "/Users/ananyachandra/ardtp/src/robot/Robot.cpp" "CMakeFiles/ardtp.dir/src/robot/Robot.cpp.o" "gcc" "CMakeFiles/ardtp.dir/src/robot/Robot.cpp.o.d"
   "/Users/ananyachandra/ardtp/src/statemachine/RobotBrain.cpp" "CMakeFiles/ardtp.dir/src/statemachine/RobotBrain.cpp.o" "gcc" "CMakeFiles/ardtp.dir/src/statemachine/RobotBrain.cpp.o.d"
+  "/Users/ananyachandra/ardtp/src/twin/MetricsCollector.cpp" "CMakeFiles/ardtp.dir/src/twin/MetricsCollector.cpp.o" "gcc" "CMakeFiles/ardtp.dir/src/twin/MetricsCollector.cpp.o.d"
+  "/Users/ananyachandra/ardtp/src/twin/TelemetryLogger.cpp" "CMakeFiles/ardtp.dir/src/twin/TelemetryLogger.cpp.o" "gcc" "CMakeFiles/ardtp.dir/src/twin/TelemetryLogger.cpp.o.d"
   )
 
 # Targets to which this target links which contain Fortran sources.

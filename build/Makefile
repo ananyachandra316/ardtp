@@ -345,6 +345,54 @@ src/statemachine/RobotBrain.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ardtp.dir/build.make CMakeFiles/ardtp.dir/src/statemachine/RobotBrain.cpp.s
 .PHONY : src/statemachine/RobotBrain.cpp.s
 
+src/twin/MetricsCollector.o: src/twin/MetricsCollector.cpp.o
+.PHONY : src/twin/MetricsCollector.o
+
+# target to build an object file
+src/twin/MetricsCollector.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ardtp.dir/build.make CMakeFiles/ardtp.dir/src/twin/MetricsCollector.cpp.o
+.PHONY : src/twin/MetricsCollector.cpp.o
+
+src/twin/MetricsCollector.i: src/twin/MetricsCollector.cpp.i
+.PHONY : src/twin/MetricsCollector.i
+
+# target to preprocess a source file
+src/twin/MetricsCollector.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ardtp.dir/build.make CMakeFiles/ardtp.dir/src/twin/MetricsCollector.cpp.i
+.PHONY : src/twin/MetricsCollector.cpp.i
+
+src/twin/MetricsCollector.s: src/twin/MetricsCollector.cpp.s
+.PHONY : src/twin/MetricsCollector.s
+
+# target to generate assembly for a file
+src/twin/MetricsCollector.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ardtp.dir/build.make CMakeFiles/ardtp.dir/src/twin/MetricsCollector.cpp.s
+.PHONY : src/twin/MetricsCollector.cpp.s
+
+src/twin/TelemetryLogger.o: src/twin/TelemetryLogger.cpp.o
+.PHONY : src/twin/TelemetryLogger.o
+
+# target to build an object file
+src/twin/TelemetryLogger.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ardtp.dir/build.make CMakeFiles/ardtp.dir/src/twin/TelemetryLogger.cpp.o
+.PHONY : src/twin/TelemetryLogger.cpp.o
+
+src/twin/TelemetryLogger.i: src/twin/TelemetryLogger.cpp.i
+.PHONY : src/twin/TelemetryLogger.i
+
+# target to preprocess a source file
+src/twin/TelemetryLogger.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ardtp.dir/build.make CMakeFiles/ardtp.dir/src/twin/TelemetryLogger.cpp.i
+.PHONY : src/twin/TelemetryLogger.cpp.i
+
+src/twin/TelemetryLogger.s: src/twin/TelemetryLogger.cpp.s
+.PHONY : src/twin/TelemetryLogger.s
+
+# target to generate assembly for a file
+src/twin/TelemetryLogger.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ardtp.dir/build.make CMakeFiles/ardtp.dir/src/twin/TelemetryLogger.cpp.s
+.PHONY : src/twin/TelemetryLogger.cpp.s
+
 # Help Target
 help:
 	@echo "The following are some of the valid targets for this Makefile:"
@@ -381,6 +429,12 @@ help:
 	@echo "... src/statemachine/RobotBrain.o"
 	@echo "... src/statemachine/RobotBrain.i"
 	@echo "... src/statemachine/RobotBrain.s"
+	@echo "... src/twin/MetricsCollector.o"
+	@echo "... src/twin/MetricsCollector.i"
+	@echo "... src/twin/MetricsCollector.s"
+	@echo "... src/twin/TelemetryLogger.o"
+	@echo "... src/twin/TelemetryLogger.i"
+	@echo "... src/twin/TelemetryLogger.s"
 .PHONY : help
 
 

@@ -17,6 +17,10 @@ file(REMOVE_RECURSE
   "CMakeFiles/ardtp.dir/src/robot/Robot.cpp.o.d"
   "CMakeFiles/ardtp.dir/src/statemachine/RobotBrain.cpp.o"
   "CMakeFiles/ardtp.dir/src/statemachine/RobotBrain.cpp.o.d"
+  "CMakeFiles/ardtp.dir/src/twin/MetricsCollector.cpp.o"
+  "CMakeFiles/ardtp.dir/src/twin/MetricsCollector.cpp.o.d"
+  "CMakeFiles/ardtp.dir/src/twin/TelemetryLogger.cpp.o"
+  "CMakeFiles/ardtp.dir/src/twin/TelemetryLogger.cpp.o.d"
   "ardtp"
   "ardtp.pdb"
 )

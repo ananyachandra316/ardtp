@@ -198,6 +198,34 @@ CMakeFiles/ardtp.dir/src/statemachine/RobotBrain.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ardtp.dir/src/statemachine/RobotBrain.cpp.s"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/ananyachandra/ardtp/src/statemachine/RobotBrain.cpp -o CMakeFiles/ardtp.dir/src/statemachine/RobotBrain.cpp.s
 
+CMakeFiles/ardtp.dir/src/twin/MetricsCollector.cpp.o: CMakeFiles/ardtp.dir/flags.make
+CMakeFiles/ardtp.dir/src/twin/MetricsCollector.cpp.o: /Users/ananyachandra/ardtp/src/twin/MetricsCollector.cpp
+CMakeFiles/ardtp.dir/src/twin/MetricsCollector.cpp.o: CMakeFiles/ardtp.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/ananyachandra/ardtp/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Building CXX object CMakeFiles/ardtp.dir/src/twin/MetricsCollector.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ardtp.dir/src/twin/MetricsCollector.cpp.o -MF CMakeFiles/ardtp.dir/src/twin/MetricsCollector.cpp.o.d -o CMakeFiles/ardtp.dir/src/twin/MetricsCollector.cpp.o -c /Users/ananyachandra/ardtp/src/twin/MetricsCollector.cpp
+
+CMakeFiles/ardtp.dir/src/twin/MetricsCollector.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/ardtp.dir/src/twin/MetricsCollector.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/ananyachandra/ardtp/src/twin/MetricsCollector.cpp > CMakeFiles/ardtp.dir/src/twin/MetricsCollector.cpp.i
+
+CMakeFiles/ardtp.dir/src/twin/MetricsCollector.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ardtp.dir/src/twin/MetricsCollector.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/ananyachandra/ardtp/src/twin/MetricsCollector.cpp -o CMakeFiles/ardtp.dir/src/twin/MetricsCollector.cpp.s
+
+CMakeFiles/ardtp.dir/src/twin/TelemetryLogger.cpp.o: CMakeFiles/ardtp.dir/flags.make
+CMakeFiles/ardtp.dir/src/twin/TelemetryLogger.cpp.o: /Users/ananyachandra/ardtp/src/twin/TelemetryLogger.cpp
+CMakeFiles/ardtp.dir/src/twin/TelemetryLogger.cpp.o: CMakeFiles/ardtp.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/ananyachandra/ardtp/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_11) "Building CXX object CMakeFiles/ardtp.dir/src/twin/TelemetryLogger.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ardtp.dir/src/twin/TelemetryLogger.cpp.o -MF CMakeFiles/ardtp.dir/src/twin/TelemetryLogger.cpp.o.d -o CMakeFiles/ardtp.dir/src/twin/TelemetryLogger.cpp.o -c /Users/ananyachandra/ardtp/src/twin/TelemetryLogger.cpp
+
+CMakeFiles/ardtp.dir/src/twin/TelemetryLogger.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/ardtp.dir/src/twin/TelemetryLogger.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/ananyachandra/ardtp/src/twin/TelemetryLogger.cpp > CMakeFiles/ardtp.dir/src/twin/TelemetryLogger.cpp.i
+
+CMakeFiles/ardtp.dir/src/twin/TelemetryLogger.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ardtp.dir/src/twin/TelemetryLogger.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/ananyachandra/ardtp/src/twin/TelemetryLogger.cpp -o CMakeFiles/ardtp.dir/src/twin/TelemetryLogger.cpp.s
+
 # Object files for target ardtp
 ardtp_OBJECTS = \
 "CMakeFiles/ardtp.dir/src/OccupanyGrid.cpp.o" \
@@ -208,7 +236,9 @@ ardtp_OBJECTS = \
 "CMakeFiles/ardtp.dir/src/perception/SensorArray.cpp.o" \
 "CMakeFiles/ardtp.dir/src/planning/AStarPlanner.cpp.o" \
 "CMakeFiles/ardtp.dir/src/robot/Robot.cpp.o" \
-"CMakeFiles/ardtp.dir/src/statemachine/RobotBrain.cpp.o"
+"CMakeFiles/ardtp.dir/src/statemachine/RobotBrain.cpp.o" \
+"CMakeFiles/ardtp.dir/src/twin/MetricsCollector.cpp.o" \
+"CMakeFiles/ardtp.dir/src/twin/TelemetryLogger.cpp.o"
 
 # External object files for target ardtp
 ardtp_EXTERNAL_OBJECTS =
@@ -222,12 +252,14 @@ ardtp: CMakeFiles/ardtp.dir/src/perception/SensorArray.cpp.o
 ardtp: CMakeFiles/ardtp.dir/src/planning/AStarPlanner.cpp.o
 ardtp: CMakeFiles/ardtp.dir/src/robot/Robot.cpp.o
 ardtp: CMakeFiles/ardtp.dir/src/statemachine/RobotBrain.cpp.o
+ardtp: CMakeFiles/ardtp.dir/src/twin/MetricsCollector.cpp.o
+ardtp: CMakeFiles/ardtp.dir/src/twin/TelemetryLogger.cpp.o
 ardtp: CMakeFiles/ardtp.dir/build.make
 ardtp: /opt/homebrew/lib/libsfml-graphics.3.0.2.dylib
 ardtp: /opt/homebrew/lib/libsfml-window.3.0.2.dylib
 ardtp: /opt/homebrew/lib/libsfml-system.3.0.2.dylib
 ardtp: CMakeFiles/ardtp.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/ananyachandra/ardtp/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Linking CXX executable ardtp"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/ananyachandra/ardtp/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_12) "Linking CXX executable ardtp"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/ardtp.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

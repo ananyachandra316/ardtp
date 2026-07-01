@@ -907,4 +907,7 @@ CMakeFiles/ardtp.dir/src/main.cpp.o: \
   /Users/ananyachandra/ardtp/include/perception/RayCaster.h \
   /Users/ananyachandra/ardtp/include/perception/SensorReading.h \
   /Users/ananyachandra/ardtp/include/statemachine/RobotBrain.h \
-  /Users/ananyachandra/ardtp/include/statemachine/StateMachine.h
+  /Users/ananyachandra/ardtp/include/statemachine/StateMachine.h \
+  /Users/ananyachandra/ardtp/include/twin/MetricsCollector.h \
+  /Users/ananyachandra/ardtp/include/twin/TelemetryLogger.h \
+  /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/fstream

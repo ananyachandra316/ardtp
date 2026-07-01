@@ -7,6 +7,8 @@
 #include "planning/Waypoint.h"
 #include "perception/SensorArray.h"
 #include "statemachine/RobotBrain.h"
+#include "twin/MetricsCollector.h"
+#include "twin/TelemetryLogger.h"
 #include <vector>
 
 int main()
@@ -28,6 +30,13 @@ int main()
     Robot         robot(WINDOW_W / 2.f, WINDOW_H / 2.f);
     SensorArray   sensors(16, 150.f, 3.f);
     RobotBrain    brain;
+
+    MetricsCollector metrics;
+    TelemetryLogger  logger("../output/reports/simulation_report.csv");
+    logger.init();
+
+    std::vector<RunMetrics> allRuns;
+    int runNumber = 0;
 
     std::vector<DynamicObstacle> dynObstacles;
     dynObstacles.emplace_back(200.f, 150.f,  60.f,  40.f, CELL_SIZE);
@@ -64,9 +73,7 @@ int main()
                 if (mouseButton->button == sf::Mouse::Button::Left)
                 {
                     if (brain.isGoalReached() || !hasGoal)
-                    {
                         grid.toggleCell(cell.x, cell.y);
-                    }
                 }
 
                 if (mouseButton->button == sf::Mouse::Button::Right)
@@ -74,24 +81,49 @@ int main()
                     goal    = {cell.x, cell.y};
                     hasGoal = true;
                     brain.setGoal(goal, robot, grid);
+
+                    // Start tracking this run
+                    runNumber++;
+                    auto goalPixel = grid.cellToPixel(goal.col, goal.row);
+                    metrics.startRun(
+                        runNumber,
+                        robot.getPosition().x, robot.getPosition().y,
+                        goalPixel.x, goalPixel.y
+                    );
                 }
             }
         }
 
         // --- UPDATE DYNAMIC OBSTACLES ---
-       // --- UPDATE DYNAMIC OBSTACLES ---
-        // Just move them — don't touch the grid
-       // --- UPDATE DYNAMIC OBSTACLES ---
-
-
         for (auto& obs : dynObstacles)
             obs.update(dt, grid);
-
 
         // --- UPDATE ---
         sensors.update(grid, dynObstacles, robot.getPosition(), robot.getHeading());
         brain.update(robot, sensors, grid, dt);
         robot.update(dt);
+
+        // --- METRICS UPDATE ---
+        if (metrics.isRunActive())
+        {
+            bool obstacleDetected = brain.getState() == RobotState::AvoidObstacle;
+            metrics.update(robot.getPosition().x, robot.getPosition().y, obstacleDetected);
+
+            // Check if run ended
+            if (brain.isGoalReached())
+            {
+                metrics.endRun(true);
+                RunMetrics r = metrics.getLastRunMetrics();
+                allRuns.push_back(r);
+                logger.logRun(r);
+
+                std::cout << "Run " << r.runNumber
+                          << " | Success: " << r.success
+                          << " | Collisions: " << r.collisionCount
+                          << " | Efficiency: " << r.pathEfficiency
+                          << " | Time: " << r.timeToTarget << "s" << std::endl;
+            }
+        }
 
         // --- RENDER ---
         window.clear(sf::Color(30, 30, 30));
@@ -140,6 +172,14 @@ int main()
 
         robot.draw(window);
         window.display();
+    }
+
+    // Write summary when window closes
+    if (!allRuns.empty())
+    {
+        logger.writeSummary(allRuns);
+        logger.close();
+        std::cout << "Report saved to output/reports/simulation_report.csv" << std::endl;
     }
 
     return 0;
