@@ -26,7 +26,6 @@ public:
 
     float getRadius() const { return m_radius; }
 
-    // PID tuning — call from outside to adjust at runtime
     void setPIDGains(float Kp, float Ki, float Kd);
 
 private:
@@ -39,7 +38,6 @@ private:
     int                       m_currentWaypoint;
     bool                      m_reachedGoal;
 
-    // PID controller for heading
     PIDController m_headingPID;
 
     sf::CircleShape    m_shape;

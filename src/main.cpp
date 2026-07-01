@@ -10,6 +10,7 @@
 #include "twin/MetricsCollector.h"
 #include "twin/TelemetryLogger.h"
 #include <vector>
+#include "rendering/DebugHUD.h"
 
 int main()
 {
@@ -30,6 +31,7 @@ int main()
     Robot         robot(WINDOW_W / 2.f, WINDOW_H / 2.f);
     SensorArray   sensors(16, 150.f, 3.f);
     RobotBrain    brain;
+    DebugHUD hud("../assets/fonts/Roboto.ttf");
 
     MetricsCollector metrics;
     TelemetryLogger  logger("../output/reports/simulation_report.csv");
@@ -175,6 +177,7 @@ int main()
         }
 
         robot.draw(window);
+        hud.draw(window, robot, brain, sensors, runNumber, brain.getCollisionCount());
         window.display();
     }
 

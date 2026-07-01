@@ -13,6 +13,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/ardtp.dir/src/perception/SensorArray.cpp.o.d"
   "CMakeFiles/ardtp.dir/src/planning/AStarPlanner.cpp.o"
   "CMakeFiles/ardtp.dir/src/planning/AStarPlanner.cpp.o.d"
+  "CMakeFiles/ardtp.dir/src/rendering/DebugHUD.cpp.o"
+  "CMakeFiles/ardtp.dir/src/rendering/DebugHUD.cpp.o.d"
   "CMakeFiles/ardtp.dir/src/robot/Robot.cpp.o"
   "CMakeFiles/ardtp.dir/src/robot/Robot.cpp.o.d"
   "CMakeFiles/ardtp.dir/src/statemachine/RobotBrain.cpp.o"

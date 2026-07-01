@@ -10,6 +10,10 @@ RobotBrain::RobotBrain()
     , m_hasGoal(false)
     , m_avoidTimer(0.f)
     , m_replanTimer(0.f)
+    , m_collisionCount(0)
+    , m_justEnteredAvoid(false)
+    , m_goalPixelX(0.f)
+    , m_goalPixelY(0.f)
 {
 }
 
@@ -25,6 +29,10 @@ void RobotBrain::setGoal(Waypoint goal, Robot& robot, const OccupancyGrid& grid)
     m_goal    = goal;
     m_hasGoal = true;
 
+    auto goalPixel   = grid.cellToPixel(goal.col, goal.row);
+    m_goalPixelX     = goalPixel.x;
+    m_goalPixelY     = goalPixel.y;
+
     auto robotCell = grid.pixelToCell(robot.getPosition().x, robot.getPosition().y);
     auto path = m_planner.findPath(grid, {robotCell.x, robotCell.y}, m_goal);
     robot.setPath(path, grid.getCellSize());
@@ -39,22 +47,19 @@ bool RobotBrain::obstacleAhead(const SensorArray& sensors, float heading) const
     for (const auto& reading : sensors.getReadings())
     {
         if (!reading.hitWall) continue;
+        if (reading.distance > OBSTACLE_THRESHOLD) continue;
 
         float diff = reading.angle - heading;
         while (diff >  PI) diff -= 2.f * PI;
         while (diff < -PI) diff += 2.f * PI;
 
-        if (reading.distance < OBSTACLE_THRESHOLD && std::abs(diff) < halfCone)
-        {
-            std::cout << "OBSTACLE AHEAD" << std::endl;
+        if (std::abs(diff) < halfCone)
             return true;
-        }
     }
     return false;
 }
 
 void RobotBrain::update(
-
     Robot&               robot,
     const SensorArray&   sensors,
     const OccupancyGrid& grid,
@@ -94,11 +99,16 @@ void RobotBrain::updateNavigate(Robot& robot, const SensorArray& sensors, float 
         return;
     }
 
-    // Trigger avoidance if obstacle detected ahead
-    if (obstacleAhead(sensors, robot.getHeading()))
+    // Disable avoidance when close to goal
+    auto pos = robot.getPosition();
+    float dgx = pos.x - m_goalPixelX;
+    float dgy = pos.y - m_goalPixelY;
+    float distToGoal = std::sqrt(dgx * dgx + dgy * dgy);
+
+    if (distToGoal > 40.f && obstacleAhead(sensors, robot.getHeading()))
     {
         m_avoidTimer = 0.f;
-        m_collisionCount++;   // add this line
+        m_collisionCount++;
         transitionTo(RobotState::AvoidObstacle);
     }
 }

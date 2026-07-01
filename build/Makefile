@@ -297,6 +297,30 @@ src/planning/AStarPlanner.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ardtp.dir/build.make CMakeFiles/ardtp.dir/src/planning/AStarPlanner.cpp.s
 .PHONY : src/planning/AStarPlanner.cpp.s
 
+src/rendering/DebugHUD.o: src/rendering/DebugHUD.cpp.o
+.PHONY : src/rendering/DebugHUD.o
+
+# target to build an object file
+src/rendering/DebugHUD.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ardtp.dir/build.make CMakeFiles/ardtp.dir/src/rendering/DebugHUD.cpp.o
+.PHONY : src/rendering/DebugHUD.cpp.o
+
+src/rendering/DebugHUD.i: src/rendering/DebugHUD.cpp.i
+.PHONY : src/rendering/DebugHUD.i
+
+# target to preprocess a source file
+src/rendering/DebugHUD.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ardtp.dir/build.make CMakeFiles/ardtp.dir/src/rendering/DebugHUD.cpp.i
+.PHONY : src/rendering/DebugHUD.cpp.i
+
+src/rendering/DebugHUD.s: src/rendering/DebugHUD.cpp.s
+.PHONY : src/rendering/DebugHUD.s
+
+# target to generate assembly for a file
+src/rendering/DebugHUD.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ardtp.dir/build.make CMakeFiles/ardtp.dir/src/rendering/DebugHUD.cpp.s
+.PHONY : src/rendering/DebugHUD.cpp.s
+
 src/robot/Robot.o: src/robot/Robot.cpp.o
 .PHONY : src/robot/Robot.o
 
@@ -423,6 +447,9 @@ help:
 	@echo "... src/planning/AStarPlanner.o"
 	@echo "... src/planning/AStarPlanner.i"
 	@echo "... src/planning/AStarPlanner.s"
+	@echo "... src/rendering/DebugHUD.o"
+	@echo "... src/rendering/DebugHUD.i"
+	@echo "... src/rendering/DebugHUD.s"
 	@echo "... src/robot/Robot.o"
 	@echo "... src/robot/Robot.i"
 	@echo "... src/robot/Robot.s"
