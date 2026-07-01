@@ -54,11 +54,14 @@ bool RobotBrain::obstacleAhead(const SensorArray& sensors, float heading) const
 }
 
 void RobotBrain::update(
+
     Robot&               robot,
     const SensorArray&   sensors,
     const OccupancyGrid& grid,
     float                dt)
 {
+    m_justEnteredAvoid = false;
+
     switch (m_state)
     {
         case RobotState::Idle:
@@ -95,6 +98,7 @@ void RobotBrain::updateNavigate(Robot& robot, const SensorArray& sensors, float 
     if (obstacleAhead(sensors, robot.getHeading()))
     {
         m_avoidTimer = 0.f;
+        m_collisionCount++;   // add this line
         transitionTo(RobotState::AvoidObstacle);
     }
 }

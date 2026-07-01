@@ -100,28 +100,32 @@ int main()
 
         // --- UPDATE ---
         sensors.update(grid, dynObstacles, robot.getPosition(), robot.getHeading());
+
+        // Read collision flag BEFORE brain.update() resets it
+        bool newCollision = brain.justEnteredAvoid();
+        
         brain.update(robot, sensors, grid, dt);
         robot.update(dt);
 
         // --- METRICS UPDATE ---
         if (metrics.isRunActive())
         {
-            bool obstacleDetected = brain.getState() == RobotState::AvoidObstacle;
-            metrics.update(robot.getPosition().x, robot.getPosition().y, obstacleDetected);
+            metrics.update(robot.getPosition().x, robot.getPosition().y, false);
 
-            // Check if run ended
             if (brain.isGoalReached())
             {
                 metrics.endRun(true);
                 RunMetrics r = metrics.getLastRunMetrics();
+                r.collisionCount = brain.getCollisionCount();
+                brain.resetCollisionCount();
                 allRuns.push_back(r);
                 logger.logRun(r);
 
                 std::cout << "Run " << r.runNumber
-                          << " | Success: " << r.success
-                          << " | Collisions: " << r.collisionCount
-                          << " | Efficiency: " << r.pathEfficiency
-                          << " | Time: " << r.timeToTarget << "s" << std::endl;
+                        << " | Success: " << r.success
+                        << " | Collisions: " << r.collisionCount
+                        << " | Efficiency: " << r.pathEfficiency
+                        << " | Time: " << r.timeToTarget << "s" << std::endl;
             }
         }
 

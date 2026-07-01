@@ -34,6 +34,11 @@ public:
     // Has the robot reached its goal?
     bool isGoalReached() const { return m_state == RobotState::TargetReached; }
 
+    bool justEnteredAvoid() const { return m_justEnteredAvoid; }
+    int getCollisionCount() const { return m_collisionCount; }
+    void resetCollisionCount() { m_collisionCount = 0; }
+    
+
 private:
     RobotState   m_state;
     Waypoint     m_goal;
@@ -55,4 +60,7 @@ private:
     void updateAvoidObstacle(Robot& robot, float dt);
     void updateReplan(Robot& robot, const OccupancyGrid& grid);
     void updateTargetReached();
+
+    bool m_justEnteredAvoid = false;
+    int m_collisionCount = 0;
 };
