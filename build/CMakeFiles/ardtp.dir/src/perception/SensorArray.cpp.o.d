@@ -766,8 +766,7 @@ CMakeFiles/ardtp.dir/src/perception/SensorArray.cpp.o: \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_assert.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/_static_assert.h \
   /opt/homebrew/include/SFML/System/Vector2.inl \
-  /Users/ananyachandra/ardtp/include/perception/RayCaster.h \
-  /Users/ananyachandra/ardtp/include/perception/SensorReading.h \
+  /Users/ananyachandra/ardtp/include/core/DynamicObstacle.h \
   /opt/homebrew/include/SFML/Graphics.hpp \
   /opt/homebrew/include/SFML/Graphics/BlendMode.hpp \
   /opt/homebrew/include/SFML/Graphics/Export.hpp \
@@ -900,6 +899,8 @@ CMakeFiles/ardtp.dir/src/perception/SensorArray.cpp.o: \
   /opt/homebrew/include/SFML/System/InputStream.hpp \
   /opt/homebrew/include/SFML/System/MemoryInputStream.hpp \
   /opt/homebrew/include/SFML/System/Sleep.hpp \
+  /Users/ananyachandra/ardtp/include/perception/RayCaster.h \
+  /Users/ananyachandra/ardtp/include/perception/SensorReading.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/random \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__random/bernoulli_distribution.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/__random/uniform_real_distribution.h \

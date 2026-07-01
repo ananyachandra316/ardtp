@@ -1,12 +1,13 @@
 #include <SFML/Graphics.hpp>
-#include <SFML/Graphics/Font.hpp>
 #include <iostream>
 #include "core/OccupancyGrid.h"
+#include "core/DynamicObstacle.h"
 #include "robot/Robot.h"
 #include "planning/AStarPlanner.h"
 #include "planning/Waypoint.h"
 #include "perception/SensorArray.h"
 #include "statemachine/RobotBrain.h"
+#include <vector>
 
 int main()
 {
@@ -27,6 +28,11 @@ int main()
     Robot         robot(WINDOW_W / 2.f, WINDOW_H / 2.f);
     SensorArray   sensors(16, 150.f, 3.f);
     RobotBrain    brain;
+
+    std::vector<DynamicObstacle> dynObstacles;
+    dynObstacles.emplace_back(200.f, 150.f,  60.f,  40.f, CELL_SIZE);
+    dynObstacles.emplace_back(500.f, 300.f, -50.f,  70.f, CELL_SIZE);
+    dynObstacles.emplace_back(350.f, 100.f,  80.f, -60.f, CELL_SIZE);
 
     Waypoint goal{-1, -1};
     bool hasGoal = false;
@@ -58,7 +64,9 @@ int main()
                 if (mouseButton->button == sf::Mouse::Button::Left)
                 {
                     if (brain.isGoalReached() || !hasGoal)
+                    {
                         grid.toggleCell(cell.x, cell.y);
+                    }
                 }
 
                 if (mouseButton->button == sf::Mouse::Button::Right)
@@ -70,32 +78,57 @@ int main()
             }
         }
 
+        // --- UPDATE DYNAMIC OBSTACLES ---
+       // --- UPDATE DYNAMIC OBSTACLES ---
+        // Just move them — don't touch the grid
+       // --- UPDATE DYNAMIC OBSTACLES ---
+
+
+        for (auto& obs : dynObstacles)
+            obs.update(dt, grid);
+
+
         // --- UPDATE ---
-        sensors.update(grid, robot.getPosition(), robot.getHeading());
+        sensors.update(grid, dynObstacles, robot.getPosition(), robot.getHeading());
         brain.update(robot, sensors, grid, dt);
         robot.update(dt);
 
         // --- RENDER ---
         window.clear(sf::Color(30, 30, 30));
 
-        // Draw grid
         for (int row = 0; row < ROWS; ++row)
         {
             for (int col = 0; col < COLS; ++col)
             {
+                bool isDynamic = false;
+                for (const auto& obs : dynObstacles)
+                {
+                    auto obsCell = grid.pixelToCell(obs.getPosition().x, obs.getPosition().y);
+                    if (obsCell.x == col && obsCell.y == row)
+                    {
+                        isDynamic = true;
+                        break;
+                    }
+                }
+
                 cellShape.setPosition(sf::Vector2f(col * CELL_SIZE, row * CELL_SIZE));
-                if (grid.getCell(col, row) == OccupancyGrid::Cell::Occupied)
+
+                if (isDynamic)
+                    cellShape.setFillColor(sf::Color(50, 50, 50));
+                else if (grid.getCell(col, row) == OccupancyGrid::Cell::Occupied)
                     cellShape.setFillColor(sf::Color(200, 80, 80));
                 else
                     cellShape.setFillColor(sf::Color(50, 50, 50));
+
                 window.draw(cellShape);
             }
         }
 
-        // Draw sensors
         sensors.draw(window);
 
-        // Draw goal marker
+        for (auto& obs : dynObstacles)
+            obs.draw(window);
+
         if (hasGoal)
         {
             sf::CircleShape goalMarker(8.f);
@@ -105,11 +138,7 @@ int main()
             window.draw(goalMarker);
         }
 
-        // Draw robot
         robot.draw(window);
-
-        // Draw state label in top left
-        // (text rendering requires a font — we'll add the debug dashboard properly in Phase 4)
         window.display();
     }
 

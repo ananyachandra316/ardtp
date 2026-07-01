@@ -898,6 +898,7 @@ CMakeFiles/ardtp.dir/src/main.cpp.o: \
   /opt/homebrew/include/SFML/System/Sleep.hpp \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/iostream \
   /Users/ananyachandra/ardtp/include/core/OccupancyGrid.h \
+  /Users/ananyachandra/ardtp/include/core/DynamicObstacle.h \
   /Users/ananyachandra/ardtp/include/robot/Robot.h \
   /Users/ananyachandra/ardtp/include/planning/Waypoint.h \
   /Users/ananyachandra/ardtp/include/control/PIDController.h \

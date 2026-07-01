@@ -3,6 +3,8 @@ file(REMOVE_RECURSE
   "CMakeFiles/ardtp.dir/src/OccupanyGrid.cpp.o.d"
   "CMakeFiles/ardtp.dir/src/control/PIDController.cpp.o"
   "CMakeFiles/ardtp.dir/src/control/PIDController.cpp.o.d"
+  "CMakeFiles/ardtp.dir/src/core/DynamicObstacle.cpp.o"
+  "CMakeFiles/ardtp.dir/src/core/DynamicObstacle.cpp.o.d"
   "CMakeFiles/ardtp.dir/src/main.cpp.o"
   "CMakeFiles/ardtp.dir/src/main.cpp.o.d"
   "CMakeFiles/ardtp.dir/src/perception/RayCaster.cpp.o"

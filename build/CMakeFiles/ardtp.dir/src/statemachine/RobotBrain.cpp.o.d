@@ -770,8 +770,7 @@ CMakeFiles/ardtp.dir/src/statemachine/RobotBrain.cpp.o: \
   /opt/homebrew/include/SFML/System/Vector2.inl \
   /Users/ananyachandra/ardtp/include/planning/Waypoint.h \
   /Users/ananyachandra/ardtp/include/perception/SensorArray.h \
-  /Users/ananyachandra/ardtp/include/perception/RayCaster.h \
-  /Users/ananyachandra/ardtp/include/perception/SensorReading.h \
+  /Users/ananyachandra/ardtp/include/core/DynamicObstacle.h \
   /opt/homebrew/include/SFML/Graphics.hpp \
   /opt/homebrew/include/SFML/Graphics/BlendMode.hpp \
   /opt/homebrew/include/SFML/Graphics/Export.hpp \
@@ -904,5 +903,8 @@ CMakeFiles/ardtp.dir/src/statemachine/RobotBrain.cpp.o: \
   /opt/homebrew/include/SFML/System/InputStream.hpp \
   /opt/homebrew/include/SFML/System/MemoryInputStream.hpp \
   /opt/homebrew/include/SFML/System/Sleep.hpp \
+  /Users/ananyachandra/ardtp/include/perception/RayCaster.h \
+  /Users/ananyachandra/ardtp/include/perception/SensorReading.h \
   /Users/ananyachandra/ardtp/include/robot/Robot.h \
+  /Users/ananyachandra/ardtp/include/control/PIDController.h \
   /Library/Developer/CommandLineTools/SDKs/MacOSX.sdk/usr/include/c++/v1/iostream

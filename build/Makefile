@@ -177,6 +177,30 @@ src/control/PIDController.cpp.s:
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/ardtp.dir/build.make CMakeFiles/ardtp.dir/src/control/PIDController.cpp.s
 .PHONY : src/control/PIDController.cpp.s
 
+src/core/DynamicObstacle.o: src/core/DynamicObstacle.cpp.o
+.PHONY : src/core/DynamicObstacle.o
+
+# target to build an object file
+src/core/DynamicObstacle.cpp.o:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ardtp.dir/build.make CMakeFiles/ardtp.dir/src/core/DynamicObstacle.cpp.o
+.PHONY : src/core/DynamicObstacle.cpp.o
+
+src/core/DynamicObstacle.i: src/core/DynamicObstacle.cpp.i
+.PHONY : src/core/DynamicObstacle.i
+
+# target to preprocess a source file
+src/core/DynamicObstacle.cpp.i:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ardtp.dir/build.make CMakeFiles/ardtp.dir/src/core/DynamicObstacle.cpp.i
+.PHONY : src/core/DynamicObstacle.cpp.i
+
+src/core/DynamicObstacle.s: src/core/DynamicObstacle.cpp.s
+.PHONY : src/core/DynamicObstacle.s
+
+# target to generate assembly for a file
+src/core/DynamicObstacle.cpp.s:
+	$(MAKE) $(MAKESILENT) -f CMakeFiles/ardtp.dir/build.make CMakeFiles/ardtp.dir/src/core/DynamicObstacle.cpp.s
+.PHONY : src/core/DynamicObstacle.cpp.s
+
 src/main.o: src/main.cpp.o
 .PHONY : src/main.o
 
@@ -336,6 +360,9 @@ help:
 	@echo "... src/control/PIDController.o"
 	@echo "... src/control/PIDController.i"
 	@echo "... src/control/PIDController.s"
+	@echo "... src/core/DynamicObstacle.o"
+	@echo "... src/core/DynamicObstacle.i"
+	@echo "... src/core/DynamicObstacle.s"
 	@echo "... src/main.o"
 	@echo "... src/main.i"
 	@echo "... src/main.s"

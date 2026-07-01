@@ -100,10 +100,24 @@ CMakeFiles/ardtp.dir/src/control/PIDController.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ardtp.dir/src/control/PIDController.cpp.s"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/ananyachandra/ardtp/src/control/PIDController.cpp -o CMakeFiles/ardtp.dir/src/control/PIDController.cpp.s
 
+CMakeFiles/ardtp.dir/src/core/DynamicObstacle.cpp.o: CMakeFiles/ardtp.dir/flags.make
+CMakeFiles/ardtp.dir/src/core/DynamicObstacle.cpp.o: /Users/ananyachandra/ardtp/src/core/DynamicObstacle.cpp
+CMakeFiles/ardtp.dir/src/core/DynamicObstacle.cpp.o: CMakeFiles/ardtp.dir/compiler_depend.ts
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/ananyachandra/ardtp/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/ardtp.dir/src/core/DynamicObstacle.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ardtp.dir/src/core/DynamicObstacle.cpp.o -MF CMakeFiles/ardtp.dir/src/core/DynamicObstacle.cpp.o.d -o CMakeFiles/ardtp.dir/src/core/DynamicObstacle.cpp.o -c /Users/ananyachandra/ardtp/src/core/DynamicObstacle.cpp
+
+CMakeFiles/ardtp.dir/src/core/DynamicObstacle.cpp.i: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/ardtp.dir/src/core/DynamicObstacle.cpp.i"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /Users/ananyachandra/ardtp/src/core/DynamicObstacle.cpp > CMakeFiles/ardtp.dir/src/core/DynamicObstacle.cpp.i
+
+CMakeFiles/ardtp.dir/src/core/DynamicObstacle.cpp.s: cmake_force
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/ardtp.dir/src/core/DynamicObstacle.cpp.s"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /Users/ananyachandra/ardtp/src/core/DynamicObstacle.cpp -o CMakeFiles/ardtp.dir/src/core/DynamicObstacle.cpp.s
+
 CMakeFiles/ardtp.dir/src/main.cpp.o: CMakeFiles/ardtp.dir/flags.make
 CMakeFiles/ardtp.dir/src/main.cpp.o: /Users/ananyachandra/ardtp/src/main.cpp
 CMakeFiles/ardtp.dir/src/main.cpp.o: CMakeFiles/ardtp.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/ananyachandra/ardtp/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/ardtp.dir/src/main.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/ananyachandra/ardtp/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/ardtp.dir/src/main.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ardtp.dir/src/main.cpp.o -MF CMakeFiles/ardtp.dir/src/main.cpp.o.d -o CMakeFiles/ardtp.dir/src/main.cpp.o -c /Users/ananyachandra/ardtp/src/main.cpp
 
 CMakeFiles/ardtp.dir/src/main.cpp.i: cmake_force
@@ -117,7 +131,7 @@ CMakeFiles/ardtp.dir/src/main.cpp.s: cmake_force
 CMakeFiles/ardtp.dir/src/perception/RayCaster.cpp.o: CMakeFiles/ardtp.dir/flags.make
 CMakeFiles/ardtp.dir/src/perception/RayCaster.cpp.o: /Users/ananyachandra/ardtp/src/perception/RayCaster.cpp
 CMakeFiles/ardtp.dir/src/perception/RayCaster.cpp.o: CMakeFiles/ardtp.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/ananyachandra/ardtp/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/ardtp.dir/src/perception/RayCaster.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/ananyachandra/ardtp/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/ardtp.dir/src/perception/RayCaster.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ardtp.dir/src/perception/RayCaster.cpp.o -MF CMakeFiles/ardtp.dir/src/perception/RayCaster.cpp.o.d -o CMakeFiles/ardtp.dir/src/perception/RayCaster.cpp.o -c /Users/ananyachandra/ardtp/src/perception/RayCaster.cpp
 
 CMakeFiles/ardtp.dir/src/perception/RayCaster.cpp.i: cmake_force
@@ -131,7 +145,7 @@ CMakeFiles/ardtp.dir/src/perception/RayCaster.cpp.s: cmake_force
 CMakeFiles/ardtp.dir/src/perception/SensorArray.cpp.o: CMakeFiles/ardtp.dir/flags.make
 CMakeFiles/ardtp.dir/src/perception/SensorArray.cpp.o: /Users/ananyachandra/ardtp/src/perception/SensorArray.cpp
 CMakeFiles/ardtp.dir/src/perception/SensorArray.cpp.o: CMakeFiles/ardtp.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/ananyachandra/ardtp/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building CXX object CMakeFiles/ardtp.dir/src/perception/SensorArray.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/ananyachandra/ardtp/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/ardtp.dir/src/perception/SensorArray.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ardtp.dir/src/perception/SensorArray.cpp.o -MF CMakeFiles/ardtp.dir/src/perception/SensorArray.cpp.o.d -o CMakeFiles/ardtp.dir/src/perception/SensorArray.cpp.o -c /Users/ananyachandra/ardtp/src/perception/SensorArray.cpp
 
 CMakeFiles/ardtp.dir/src/perception/SensorArray.cpp.i: cmake_force
@@ -145,7 +159,7 @@ CMakeFiles/ardtp.dir/src/perception/SensorArray.cpp.s: cmake_force
 CMakeFiles/ardtp.dir/src/planning/AStarPlanner.cpp.o: CMakeFiles/ardtp.dir/flags.make
 CMakeFiles/ardtp.dir/src/planning/AStarPlanner.cpp.o: /Users/ananyachandra/ardtp/src/planning/AStarPlanner.cpp
 CMakeFiles/ardtp.dir/src/planning/AStarPlanner.cpp.o: CMakeFiles/ardtp.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/ananyachandra/ardtp/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Building CXX object CMakeFiles/ardtp.dir/src/planning/AStarPlanner.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/ananyachandra/ardtp/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/ardtp.dir/src/planning/AStarPlanner.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ardtp.dir/src/planning/AStarPlanner.cpp.o -MF CMakeFiles/ardtp.dir/src/planning/AStarPlanner.cpp.o.d -o CMakeFiles/ardtp.dir/src/planning/AStarPlanner.cpp.o -c /Users/ananyachandra/ardtp/src/planning/AStarPlanner.cpp
 
 CMakeFiles/ardtp.dir/src/planning/AStarPlanner.cpp.i: cmake_force
@@ -159,7 +173,7 @@ CMakeFiles/ardtp.dir/src/planning/AStarPlanner.cpp.s: cmake_force
 CMakeFiles/ardtp.dir/src/robot/Robot.cpp.o: CMakeFiles/ardtp.dir/flags.make
 CMakeFiles/ardtp.dir/src/robot/Robot.cpp.o: /Users/ananyachandra/ardtp/src/robot/Robot.cpp
 CMakeFiles/ardtp.dir/src/robot/Robot.cpp.o: CMakeFiles/ardtp.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/ananyachandra/ardtp/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_7) "Building CXX object CMakeFiles/ardtp.dir/src/robot/Robot.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/ananyachandra/ardtp/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/ardtp.dir/src/robot/Robot.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ardtp.dir/src/robot/Robot.cpp.o -MF CMakeFiles/ardtp.dir/src/robot/Robot.cpp.o.d -o CMakeFiles/ardtp.dir/src/robot/Robot.cpp.o -c /Users/ananyachandra/ardtp/src/robot/Robot.cpp
 
 CMakeFiles/ardtp.dir/src/robot/Robot.cpp.i: cmake_force
@@ -173,7 +187,7 @@ CMakeFiles/ardtp.dir/src/robot/Robot.cpp.s: cmake_force
 CMakeFiles/ardtp.dir/src/statemachine/RobotBrain.cpp.o: CMakeFiles/ardtp.dir/flags.make
 CMakeFiles/ardtp.dir/src/statemachine/RobotBrain.cpp.o: /Users/ananyachandra/ardtp/src/statemachine/RobotBrain.cpp
 CMakeFiles/ardtp.dir/src/statemachine/RobotBrain.cpp.o: CMakeFiles/ardtp.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/ananyachandra/ardtp/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_8) "Building CXX object CMakeFiles/ardtp.dir/src/statemachine/RobotBrain.cpp.o"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/Users/ananyachandra/ardtp/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Building CXX object CMakeFiles/ardtp.dir/src/statemachine/RobotBrain.cpp.o"
 	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/ardtp.dir/src/statemachine/RobotBrain.cpp.o -MF CMakeFiles/ardtp.dir/src/statemachine/RobotBrain.cpp.o.d -o CMakeFiles/ardtp.dir/src/statemachine/RobotBrain.cpp.o -c /Users/ananyachandra/ardtp/src/statemachine/RobotBrain.cpp
 
 CMakeFiles/ardtp.dir/src/statemachine/RobotBrain.cpp.i: cmake_force
@@ -188,6 +202,7 @@ CMakeFiles/ardtp.dir/src/statemachine/RobotBrain.cpp.s: cmake_force
 ardtp_OBJECTS = \
 "CMakeFiles/ardtp.dir/src/OccupanyGrid.cpp.o" \
 "CMakeFiles/ardtp.dir/src/control/PIDController.cpp.o" \
+"CMakeFiles/ardtp.dir/src/core/DynamicObstacle.cpp.o" \
 "CMakeFiles/ardtp.dir/src/main.cpp.o" \
 "CMakeFiles/ardtp.dir/src/perception/RayCaster.cpp.o" \
 "CMakeFiles/ardtp.dir/src/perception/SensorArray.cpp.o" \
@@ -200,6 +215,7 @@ ardtp_EXTERNAL_OBJECTS =
 
 ardtp: CMakeFiles/ardtp.dir/src/OccupanyGrid.cpp.o
 ardtp: CMakeFiles/ardtp.dir/src/control/PIDController.cpp.o
+ardtp: CMakeFiles/ardtp.dir/src/core/DynamicObstacle.cpp.o
 ardtp: CMakeFiles/ardtp.dir/src/main.cpp.o
 ardtp: CMakeFiles/ardtp.dir/src/perception/RayCaster.cpp.o
 ardtp: CMakeFiles/ardtp.dir/src/perception/SensorArray.cpp.o
@@ -211,7 +227,7 @@ ardtp: /opt/homebrew/lib/libsfml-graphics.3.0.2.dylib
 ardtp: /opt/homebrew/lib/libsfml-window.3.0.2.dylib
 ardtp: /opt/homebrew/lib/libsfml-system.3.0.2.dylib
 ardtp: CMakeFiles/ardtp.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/ananyachandra/ardtp/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_9) "Linking CXX executable ardtp"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/Users/ananyachandra/ardtp/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_10) "Linking CXX executable ardtp"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/ardtp.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.

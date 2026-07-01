@@ -2,6 +2,7 @@
 
 #include "core/OccupancyGrid.h"
 #include "perception/SensorReading.h"
+#include "core/DynamicObstacle.h"
 #include <vector>
 #include <SFML/System/Vector2.hpp>
 
@@ -12,6 +13,7 @@ public:
     // Returns a SensorReading with distance to first wall hit
     SensorReading castRay(
         const OccupancyGrid& grid,
+        const std::vector<DynamicObstacle>& dynObstacles,
         sf::Vector2f origin,
         float angle,
         float maxRange

@@ -16,12 +16,12 @@ SensorArray::SensorArray(int numRays, float maxRange, float noiseStdDev)
 
 void SensorArray::update(
     const OccupancyGrid& grid,
+    const std::vector<DynamicObstacle>& dynObstacles,
     sf::Vector2f position,
     float heading)
 {
     m_position = position;
 
-    // Gaussian noise generator
     static std::default_random_engine rng(42);
     std::normal_distribution<float> noise(0.f, m_noiseStdDev);
 
@@ -30,9 +30,8 @@ void SensorArray::update(
     for (int i = 0; i < m_numRays; ++i)
     {
         float angle = heading + i * angleStep;
-        SensorReading reading = m_rayCaster.castRay(grid, position, angle, m_maxRange);
+        SensorReading reading = m_rayCaster.castRay(grid, dynObstacles, position, angle, m_maxRange);
 
-        // Add gaussian noise to the measured distance
         reading.distance = reading.trueDistance + noise(rng);
         if (reading.distance < 0.f) reading.distance = 0.f;
 

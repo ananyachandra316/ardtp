@@ -44,7 +44,7 @@ private:
     float m_replanTimer;     // cooldown before replanning again
 
     // Sensor threshold — if wall within this many pixels ahead, avoid
-    static constexpr float OBSTACLE_THRESHOLD = 25.f;
+    static constexpr float OBSTACLE_THRESHOLD = 60.f;
     static constexpr float AVOID_DURATION     = 0.4f;
 
     void transitionTo(RobotState newState);
